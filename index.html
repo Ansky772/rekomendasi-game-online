@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Pakar Game Online</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding: 50px; background: #f0f2f5; }
+        .card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 400px; }
+        h2 { color: #1a73e8; }
+        .question { margin-bottom: 20px; }
+        button { background: #1a73e8; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; }
+        button:hover { background: #1557b0; }
+        #hasil { margin-top: 20px; font-weight: bold; color: #d93025; padding: 15px; border: 1px dashed #d93025; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Cek Rekomendasi Game</h2>
+    <div class="question">
+        <label>Perangkat Utama:</label><br>
+        <select id="device">
+            <option value="pc">PC / Laptop</option>
+            <option value="mobile">Smartphone (HP)</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <label>Gaya Bermain:</label><br>
+        <select id="style">
+            <option value="kompetitif">Kompetitif (Lawan Orang)</option>
+            <option value="santai">Santai / Eksplorasi</option>
+        </select>
+    </div>
+
+    <div class="question">
+        <label>Preferensi Gameplay:</label><br>
+        <select id="action">
+            <option value="tembak">Tembak-menembak (FPS)</option>
+            <option value="strategi">Strategi / Skill (MOBA)</option>
+            <option value="rpg">Cerita / Petualangan (RPG)</option>
+        </select>
+    </div>
+
+    <button onclick="hitungRekomendasi()">Dapatkan Rekomendasi</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+    function hitungRekomendasi() {
+        // Fakta dari Input User
+        const device = document.getElementById('device').value;
+        const style = document.getElementById('style').value;
+        const action = document.getElementById('action').value;
+        let rekomendasi = "";
+
+        // Mesin Inferensi (Forward Chaining)
+        if (style === "kompetitif") {
+            if (action === "tembak") {
+                rekomendasi = (device === "pc") ? "Valorant atau CS2" : "PUBG Mobile atau Free Fire";
+            } else if (action === "strategi") {
+                rekomendasi = (device === "pc") ? "Dota 2 atau League of Legends" : "Mobile Legends atau Honor of Kings";
+            } else {
+                rekomendasi = "Genshin Impact (Mode Co-op)";
+            }
+        } else {
+            // Gaya Santai
+            if (action === "rpg") {
+                rekomendasi = "Genshin Impact atau Honkai: Star Rail";
+            } else {
+                rekomendasi = "Stardew Valley atau Minecraft";
+            }
+        }
+
+        // Tampilkan Hasil
+        const boxHasil = document.getElementById('hasil');
+        boxHasil.style.display = "block";
+        boxHasil.innerHTML = "Rekomendasi Pakar: " + rekomendasi;
+    }
+</script>
+
+</body>
+</html>
